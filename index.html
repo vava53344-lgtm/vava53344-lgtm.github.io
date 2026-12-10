@@ -3,200 +3,466 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BEbEOS Spatial Desktop</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;overflow:hidden;background:#080d19;color:white;
- font-family:Arial,sans-serif
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
 }
-#toolbar{
- position:fixed;z-index:5;top:15px;left:15px;
- display:flex;gap:10px;flex-wrap:wrap
+
+#toolbar {
+  position: fixed;
+  z-index: 10;
+  top: 15px;
+  left: 15px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
-button{
- border:1px solid #5b9dce;border-radius:10px;
- background:#142b4b;color:white;padding:13px 18px;
- font-size:15px;cursor:pointer
+
+button {
+  padding: 12px 18px;
+  border: 1px solid #5b9dce;
+  border-radius: 10px;
+  background: #142b4b;
+  color: white;
+  cursor: pointer;
 }
-button:hover{background:#24517b}
-#info{
- position:fixed;bottom:15px;left:15px;
- color:#a8c9e9;background:#101d33;padding:12px;
- border-radius:10px;font-size:13px
+
+#info {
+  position: fixed;
+  z-index: 10;
+  bottom: 15px;
+  left: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #101d33;
+  color: #a8c9e9;
 }
-canvas{display:block}
+
+canvas { display: block; }
 </style>
 </head>
+
 <body>
 
 <div id="toolbar">
- <button id="preview">PC PREVIEW</button>
- <button id="ar">ENTER QUEST MR</button>
+  <button id="preview">PC PREVIEW</button>
+  <button id="ar">ENTER QUEST VR</button>
 </div>
-<div id="info">BEbEOS · Spatial Desktop · PC Preview</div>
+
+<div id="info">BEbEOS · Starting...</div>
 
 <script type="module">
 import * as THREE from
- 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+// ===================================
+// BEbEOS CORE
+// ===================================
 
 const scene = new THREE.Scene();
-scene.background = null;
 
 const camera = new THREE.PerspectiveCamera(
- 65, window.innerWidth/window.innerHeight, 0.01, 100
+  65,
+  window.innerWidth / window.innerHeight,
+  0.01,
+  100
 );
-camera.position.set(0,0,3.5);
+
+camera.position.set(0, 0, 3.5);
 
 const renderer = new THREE.WebGLRenderer({
- antialias:true,
- alpha:true
+  antialias: true,
+  alpha: true
 });
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setClearColor(0x000000,0);
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.xr.enabled = true;
 renderer.xr.setReferenceSpaceType('local');
+
 document.body.appendChild(renderer.domElement);
 
-// Создаём текстуру рабочего стола
+const info = document.getElementById('info');
+
+function message(text) {
+  info.textContent = 'BEbEOS · ' + text;
+}
+
+// ===================================
+// DESKTOP TEXTURE
+// ===================================
+
 const board = document.createElement('canvas');
 board.width = 1600;
 board.height = 900;
+
 const ctx = board.getContext('2d');
 
-function drawDesktop(){
- const gradient=ctx.createLinearGradient(0,0,1600,900);
- gradient.addColorStop(0,'#142b50');
- gradient.addColorStop(1,'#090e20');
+function drawDesktop() {
+  const gradient = ctx.createLinearGradient(0, 0, 1600, 900);
+  gradient.addColorStop(0, '#142b50');
+  gradient.addColorStop(1, '#090e20');
 
- ctx.fillStyle=gradient;
- ctx.fillRect(0,0,1600,900);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 1600, 900);
 
- ctx.strokeStyle='#58dfff';
- ctx.lineWidth=5;
- ctx.strokeRect(12,12,1576,876);
+  ctx.strokeStyle = '#58dfff';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(12, 12, 1576, 876);
 
- ctx.fillStyle='#76eaff';
- ctx.font='bold 100px Arial';
- ctx.fillText('BEbEOS',80,150);
+  ctx.fillStyle = '#76eaff';
+  ctx.font = 'bold 105px Arial';
+  ctx.fillText('BEbEOS', 80, 145);
 
- ctx.fillStyle='#d8eaff';
- ctx.font='36px Arial';
- ctx.fillText('SPATIAL OPERATING SYSTEM',85,210);
+  ctx.fillStyle = '#d8eaff';
+  ctx.font = '36px Arial';
+  ctx.fillText('SPATIAL OPERATING SYSTEM', 85, 210);
 
- const apps=[
-  ['📁','Проводник','Файлы и папки'],
-  ['🌐','Браузер','Интернет'],
-  ['⚙','Настройки','Система'],
-  ['🎮','Игры','VR-пространства']
- ];
+  const apps = [
+    ['FILES', 'Проводник', 'Файлы и папки'],
+    ['WEB', 'Браузер', 'Интернет'],
+    ['SETTINGS', 'Настройки', 'Система'],
+    ['GAMES', 'Игры', 'VR-пространства']
+  ];
 
- apps.forEach((app,i)=>{
-  const x=90+(i%2)*740;
-  const y=290+Math.floor(i/2)*230;
+  apps.forEach((app, i) => {
+    const x = 90 + (i % 2) * 740;
+    const y = 290 + Math.floor(i / 2) * 230;
 
-  ctx.fillStyle='#203d65';
-  ctx.fillRect(x,y,660,180);
+    ctx.fillStyle = '#203d65';
+    ctx.fillRect(x, y, 660, 180);
 
-  ctx.strokeStyle='#64cfff';
-  ctx.lineWidth=3;
-  ctx.strokeRect(x,y,660,180);
+    ctx.strokeStyle = '#64cfff';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x, y, 660, 180);
 
-  ctx.fillStyle='white';
-  ctx.font='bold 48px Arial';
-  ctx.fillText(app[0]+'  '+app[1],x+35,y+75);
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 48px Arial';
+    ctx.fillText(app[1], x + 35, y + 75);
 
-  ctx.fillStyle='#a8c8e9';
-  ctx.font='30px Arial';
-  ctx.fillText(app[2],x+40,y+130);
- });
+    ctx.fillStyle = '#a8c8e9';
+    ctx.font = '30px Arial';
+    ctx.fillText(app[2], x + 40, y + 130);
+  });
 
- ctx.fillStyle='#8fb7df';
- ctx.font='26px Arial';
- ctx.fillText('BEbEOS  |  QUEST SPATIAL DESKTOP',85,835);
+  ctx.fillStyle = '#8fb7df';
+  ctx.font = '26px Arial';
+  ctx.fillText('BEbEOS | QUEST SPATIAL DESKTOP', 85, 835);
 }
 
 drawDesktop();
 
-const texture=new THREE.CanvasTexture(board);
-texture.colorSpace=THREE.SRGBColorSpace;
+const texture = new THREE.CanvasTexture(board);
+texture.colorSpace = THREE.SRGBColorSpace;
 
-const material=new THREE.MeshBasicMaterial({
- map:texture,
- side:THREE.DoubleSide
+// ===================================
+// DESKTOP PANEL
+// ===================================
+
+const panelMaterial = new THREE.MeshBasicMaterial({
+  map: texture,
+  side: THREE.DoubleSide
 });
 
-const panel=new THREE.Mesh(
- new THREE.PlaneGeometry(2.0,1.125),
- material
+const panel = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.0, 1.125),
+  panelMaterial
 );
 
-// Панель перед пользователем
-panel.position.set(0,0,-1.8);
+panel.position.set(0, 0, -1.8);
 scene.add(panel);
 
-// Мягкая подсветка
-const light=new THREE.PointLight(0x368dff,1.5);
-light.position.set(0,1,1);
-scene.add(light);
+// ===================================
+// APP WINDOWS
+// ===================================
 
-let mode='pc';
+const windows = [];
 
-document.getElementById('preview').onclick=()=>{
- mode='pc';
- camera.position.set(0,0,3.5);
- camera.lookAt(0,0,0);
- document.getElementById('info').textContent=
- 'BEbEOS · PC 3D Preview';
-};
+function createWindow(name, color, x, y) {
+  const group = new THREE.Group();
 
-document.getElementById('ar').onclick=async()=>{
- try{
-  if(!navigator.xr){
-   throw new Error('WebXR не поддерживается этим браузером');
-  }
-
-  const supported=await navigator.xr.isSessionSupported(
-   'immersive-ar'
+  const background = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.75, 0.5),
+    new THREE.MeshBasicMaterial({
+      color,
+      side: THREE.DoubleSide
+    })
   );
 
-  if(!supported){
-   throw new Error('immersive-ar недоступен. Проверь Meta Quest Browser и HTTPS.');
-  }
+  group.add(background);
 
-  const session=await navigator.xr.requestSession(
-   'immersive-ar',
-   {requiredFeatures:['local']}
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 300;
+
+  const c = canvas.getContext('2d');
+  c.fillStyle = '#132746';
+  c.fillRect(0, 0, 512, 300);
+
+  c.fillStyle = '#76eaff';
+  c.font = 'bold 36px Arial';
+  c.fillText(name, 25, 65);
+
+  c.fillStyle = 'white';
+  c.font = '24px Arial';
+  c.fillText('BEbEOS application', 25, 130);
+  c.fillText('Window is running', 25, 175);
+
+  const windowTexture = new THREE.CanvasTexture(canvas);
+
+  const screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.72, 0.42),
+    new THREE.MeshBasicMaterial({
+      map: windowTexture,
+      side: THREE.DoubleSide
+    })
   );
 
-  await renderer.xr.setSession(session);
-  mode='ar';
+  screen.position.z = 0.005;
+  group.add(screen);
 
-  document.getElementById('info').textContent=
-   'BEbEOS · Quest Mixed Reality';
+  group.position.set(x, y, -1.6);
+  group.visible = false;
 
-  session.addEventListener('end',()=>{
-   mode='pc';
-   document.getElementById('info').textContent=
-    'BEbEOS · PC Preview';
+  group.userData.name = name;
+
+  scene.add(group);
+  windows.push(group);
+
+  return group;
+}
+
+createWindow('Проводник', 0x245b91, 0, 0);
+createWindow('Браузер', 0x31528a, 0, 0);
+createWindow('Настройки', 0x493c83, 0, 0);
+createWindow('Игры', 0x285f68, 0, 0);
+
+// ===================================
+// CONTROLLERS
+// ===================================
+
+const controllers = [];
+const rays = [];
+
+for (let i = 0; i < 2; i++) {
+  const controller = renderer.xr.getController(i);
+  scene.add(controller);
+
+  const geometry = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(0, 0, 0),
+    new THREE.Vector3(0, 0, -5)
+  ]);
+
+  const ray = new THREE.Line(
+    geometry,
+    new THREE.LineBasicMaterial({
+      color: 0x55ddff,
+      transparent: true,
+      opacity: 0.8
+    })
+  );
+
+  controller.add(ray);
+
+  controllers.push(controller);
+  rays.push(ray);
+
+  controller.addEventListener('selectstart', () => {
+    selectObject(controller);
   });
 
- }catch(error){
-  document.getElementById('info').textContent=error.message;
- }
+  controller.addEventListener('selectend', () => {
+    dragging = null;
+  });
+}
+
+// ===================================
+// RAYCASTING
+// ===================================
+
+const raycaster = new THREE.Raycaster();
+
+let dragging = null;
+let dragDistance = 1.8;
+
+function getHits(controller) {
+  controller.updateMatrixWorld(true);
+
+  const origin = new THREE.Vector3();
+  const direction = new THREE.Vector3(0, 0, -1);
+
+  controller.getWorldPosition(origin);
+  direction.applyQuaternion(controller.getWorldQuaternion(
+    new THREE.Quaternion()
+  ));
+
+  raycaster.set(origin, direction);
+
+  const targets = [panel, ...windows];
+
+  return raycaster.intersectObjects(targets, true);
+}
+
+function selectObject(controller) {
+  const hits = getHits(controller);
+
+  if (!hits.length) {
+    message('Ничего не выбрано');
+    return;
+  }
+
+  let object = hits[0].object;
+
+  while (object.parent && !object.userData.name &&
+         object !== panel) {
+    object = object.parent;
+  }
+
+  if (object === panel) {
+    message('Рабочий стол выбран');
+    dragging = panel;
+    dragDistance = hits[0].distance;
+    return;
+  }
+
+  if (object.userData.name) {
+    const selected = object;
+
+    windows.forEach(w => w.visible = false);
+    selected.visible = true;
+
+    message('Открыто: ' + selected.userData.name);
+
+    dragging = selected;
+    dragDistance = hits[0].distance;
+  }
+}
+
+// ===================================
+// CONTROLLER DRAGGING
+// ===================================
+
+function updateDragging() {
+  if (!dragging) return;
+
+  const controller = controllers.find(c => {
+    return c.userData.dragging;
+  });
+
+  if (!controller) return;
+
+  const direction = new THREE.Vector3(0, 0, -1)
+    .applyQuaternion(controller.getWorldQuaternion(
+      new THREE.Quaternion()
+    ));
+
+  const origin = controller.getWorldPosition(
+    new THREE.Vector3()
+  );
+
+  const destination = origin.add(
+    direction.multiplyScalar(dragDistance)
+  );
+
+  dragging.position.copy(destination);
+}
+
+controllers.forEach(controller => {
+  controller.addEventListener('selectstart', () => {
+    controller.userData.dragging = true;
+  });
+
+  controller.addEventListener('selectend', () => {
+    controller.userData.dragging = false;
+  });
+});
+
+// ===================================
+// XR MODE
+// ===================================
+
+document.getElementById('ar').onclick = async () => {
+  try {
+    if (!navigator.xr) {
+      throw new Error('WebXR недоступен');
+    }
+
+    const supported = await navigator.xr.isSessionSupported(
+      'immersive-ar'
+    );
+
+    if (!supported) {
+      throw new Error('immersive-ar не поддерживается');
+    }
+
+    const session = await navigator.xr.requestSession(
+      'immersive-ar',
+      {
+        requiredFeatures: ['local'],
+        optionalFeatures: ['hand-tracking']
+      }
+    );
+
+    await renderer.xr.setSession(session);
+
+    message('Mixed Reality запущен');
+
+    session.addEventListener('end', () => {
+      message('XR завершён');
+    });
+
+  } catch (error) {
+    message('Ошибка: ' + error.message);
+  }
 };
 
-window.addEventListener('resize',()=>{
- camera.aspect=window.innerWidth/window.innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(window.innerWidth,window.innerHeight);
+// ===================================
+// PC PREVIEW
+// ===================================
+
+document.getElementById('preview').onclick = () => {
+  renderer.xr.enabled = false;
+  camera.position.set(0, 0, 3.5);
+  camera.lookAt(0, 0, 0);
+  message('PC Preview');
+};
+
+// ===================================
+// RENDER LOOP
+// ===================================
+
+renderer.setAnimationLoop(() => {
+  if (renderer.xr.isPresenting) {
+    updateDragging();
+  }
+
+  renderer.render(scene, camera);
 });
 
-renderer.setAnimationLoop(()=>{
- renderer.render(scene,camera);
+// ===================================
+// RESIZE
+// ===================================
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
 });
+
+message('System ready');
 </script>
 </body>
 </html>
