@@ -4,120 +4,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BEbEOS</title>
+<title>BEbEOS TEST</title>
 <style>
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #080d1c;
+  min-height: 100vh;
+  background: #101a35;
   color: white;
   font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-#desktop {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, #1b3156, #080d1c 75%);
-}
-.panel {
-  width: min(850px, 92vw);
+main {
+  width: 90%;
+  max-width: 800px;
   padding: 35px;
-  border: 1px solid #5279ae;
+  background: #192d50;
+  border: 2px solid #55dfff;
   border-radius: 25px;
-  background: rgba(10,20,40,.94);
-  box-shadow: 0 20px 80px #000;
+  text-align: center;
 }
-.logo {
+h1 {
+  color: #55dfff;
   font-size: 65px;
-  font-weight: bold;
-  letter-spacing: 10px;
-  color: #78eaff;
 }
 button {
-  padding: 15px 25px;
-  margin: 8px;
+  padding: 18px 30px;
+  background: #536fff;
+  color: white;
   border: 0;
   border-radius: 12px;
-  background: #527dff;
-  color: white;
-  font-size: 17px;
-  cursor: pointer;
+  font-size: 20px;
 }
-.apps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 25px;
-}
-.app {
-  padding: 25px;
-  border: 1px solid #45658e;
-  border-radius: 15px;
-  background: #172b49;
-}
-#status { color: #9cb9e0; margin-top: 15px; }
 </style>
 </head>
 <body>
-<div id="desktop">
-  <main class="panel">
-    <div class="logo">BEbEOS</div>
-    <h2>Пространственный рабочий стол</h2>
-    <p>Добро пожаловать в BEbEOS VR.</p>
-
-    <button id="start">ЗАПУСТИТЬ PASSTHROUGH</button>
-
-    <div class="apps">
-      <div class="app">📁<h3>Проводник</h3>Файлы</div>
-      <div class="app">🌐<h3>Браузер</h3>Интернет</div>
-      <div class="app">⚙️<h3>Настройки</h3>Система</div>
-      <div class="app">🎮<h3>Игры</h3>VR-приложения</div>
-    </div>
-
-    <p id="status">Проверка WebXR...</p>
-  </main>
-</div>
-
-<script>
-const status = document.getElementById("status");
-
-async function checkXR() {
-  if (!navigator.xr) {
-    status.textContent =
-      "WebXR недоступен. Открой страницу в Meta Quest Browser.";
-    return;
-  }
-
-  try {
-    const supported =
-      await navigator.xr.isSessionSupported("immersive-ar");
-
-    status.textContent = supported
-      ? "Quest поддерживает Mixed Reality!"
-      : "immersive-ar недоступен. Проверь HTTPS и браузер.";
-  } catch (e) {
-    status.textContent = e.message;
-  }
-}
-
-document.getElementById("start").onclick = async () => {
-  try {
-    const session = await navigator.xr.requestSession(
-      "immersive-ar",
-      { requiredFeatures: ["local"] }
-    );
-
-    status.textContent = "BEbEOS запущен в Mixed Reality!";
-
-    session.addEventListener("end", () => {
-      status.textContent = "Сессия завершена.";
-    });
-  } catch (e) {
-    status.textContent = "Ошибка запуска: " + e.message;
-  }
-};
-
-checkXR();
-</script>
+<main>
+  <h1>BEbEOS</h1>
+  <h2>Система успешно загружена!</h2>
+  <p>Если ты видишь этот экран, HTML работает.</p>
+  <button onclick="alert('BEbEOS работает!')">
+    ПРОВЕРКА
+  </button>
+</main>
 </body>
 </html>
