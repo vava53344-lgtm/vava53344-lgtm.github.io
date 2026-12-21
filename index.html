@@ -1,468 +1,215 @@
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BEbEOS Spatial Desktop</title>
-
+<title>Mater Terminal</title>
+<meta name="description" content="Mater Terminal — a modern and minimal terminal emulator for Linux.">
 <style>
+:root {
+  color-scheme: dark;
+  --bg: #101113;
+  --surface: #191b1f;
+  --surface2: #202328;
+  --border: #30343a;
+  --text: #f2f3f5;
+  --muted: #9da3ad;
+  --accent: #b7d5c2;
+}
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
-  overflow: hidden;
-  background: #080d19;
-  color: white;
-  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", sans-serif;
 }
-
-#toolbar {
-  position: fixed;
-  z-index: 10;
-  top: 15px;
-  left: 15px;
+header {
+  height: 72px;
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  border-bottom: 1px solid var(--border);
 }
-
-button {
-  padding: 12px 18px;
-  border: 1px solid #5b9dce;
-  border-radius: 10px;
-  background: #142b4b;
-  color: white;
+.logo { font-size: 19px; font-weight: 650; letter-spacing: -.5px; }
+nav { display: flex; gap: 25px; }
+a { color: var(--muted); text-decoration: none; }
+a:hover { color: var(--text); }
+main { max-width: 940px; margin: auto; padding: 90px 24px; }
+.tag {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--accent);
+  font-size: 12px;
+}
+h1 { font-size: clamp(42px, 8vw, 76px); letter-spacing: -4px; margin: 25px 0 15px; }
+.subtitle { color: var(--muted); font-size: 18px; line-height: 1.7; max-width: 580px; }
+.actions { display: flex; gap: 12px; margin: 30px 0 65px; flex-wrap: wrap; }
+.btn {
+  padding: 13px 19px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #142019;
+  font-weight: 650;
+}
+.btn.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+section { margin-top: 55px; }
+h2 { font-size: 25px; letter-spacing: -.7px; }
+.description { color: var(--muted); line-height: 1.7; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 23px;
+  margin-top: 20px;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.badge {
+  font-size: 12px;
+  color: var(--accent);
+  border: 1px solid #425b4c;
+  border-radius: 20px;
+  padding: 5px 9px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #101215;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 17px;
+  color: #d3e4d8;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+.copy {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 9px 13px;
+  border-radius: 7px;
   cursor: pointer;
 }
-
-#info {
-  position: fixed;
-  z-index: 10;
-  bottom: 15px;
-  left: 15px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #101d33;
-  color: #a8c9e9;
+.copy:hover { border-color: var(--accent); }
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 8%;
+  color: var(--muted);
+  font-size: 13px;
 }
-
-canvas { display: block; }
+@media(max-width:600px) {
+  header { padding: 0 20px; }
+  nav { gap: 12px; font-size: 13px; }
+  main { padding-top: 60px; }
+  h1 { letter-spacing: -2px; }
+}
 </style>
 </head>
-
 <body>
 
-<div id="toolbar">
-  <button id="preview">PC PREVIEW</button>
-  <button id="ar">ENTER QUEST VR</button>
-</div>
+<header>
+  <div class="logo">Mater Terminal</div>
+  <nav>
+    <a href="#install">Install</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/vava53344-lgtm/Mater-Terminal">GitHub</a>
+  </nav>
+</header>
 
-<div id="info">BEbEOS · Starting...</div>
+<main>
+  <span class="tag">LINUX · STABLE RELEASE</span>
 
-<script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+  <h1>Mater Terminal.</h1>
+  <p class="subtitle">
+    A modern and minimal terminal emulator.
+    Simple interface, comfortable workflow and a clean experience.
+  </p>
 
-// ===================================
-// BEbEOS CORE
-// ===================================
+  <div class="actions">
+    <a class="btn" href="#install">Install Mater Terminal</a>
+    <a class="btn secondary"
+       href="https://github.com/vava53344-lgtm/Mater-Terminal/releases/latest">
+       View releases ↗
+    </a>
+  </div>
 
-const scene = new THREE.Scene();
+  <section id="install">
+    <h2>Installation</h2>
+    <p class="description">
+      Install using the official Mater Terminal APT repository.
+      Supports Debian-based distributions with amd64 architecture.
+    </p>
 
-const camera = new THREE.PerspectiveCamera(
-  65,
-  window.innerWidth / window.innerHeight,
-  0.01,
-  100
-);
+    <div class="card">
+      <div class="card-header">
+        <strong>Ubuntu / Linux Mint / Debian</strong>
+        <span class="badge">APT</span>
+      </div>
+      <p class="description">Run these commands in your terminal:</p>
+      <pre id="commands">sudo install -d -m 755 /etc/apt/keyrings
 
-camera.position.set(0, 0, 3.5);
+curl -fsSL https://reprox.dev/vava53344-lgtm/Mater-Terminal/public.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/mater-terminal-reprox.gpg
 
-const renderer = new THREE.WebGLRenderer({
-  antialias: true,
-  alpha: true
-});
+sudo chmod 644 /etc/apt/keyrings/mater-terminal-reprox.gpg
 
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.xr.enabled = true;
-renderer.xr.setReferenceSpaceType('local');
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/mater-terminal-reprox.gpg] https://reprox.dev/vava53344-lgtm/Mater-Terminal stable main" | sudo tee /etc/apt/sources.list.d/mater-terminal.list
 
-document.body.appendChild(renderer.domElement);
+sudo apt update
+sudo apt install mater-terminal</pre>
+      <button class="copy" onclick="copyCommands()">Copy commands</button>
+    </div>
+  </section>
 
-const info = document.getElementById('info');
+  <section id="about">
+    <h2>About Mater Terminal</h2>
+    <p class="description">
+      Mater Terminal is a lightweight terminal emulator
+      designed for Linux desktops.
+    </p>
+    <div class="card">
+      <div class="card-header">
+        <strong>Mater Terminal 1.1</strong>
+        <span class="badge">Stable</span>
+      </div>
+      <p class="description">
+        Platform: Linux<br>
+        Architecture: amd64<br>
+        Package: mater-terminal<br>
+        Distribution: APT
+      </p>
+    </div>
+  </section>
+</main>
 
-function message(text) {
-  info.textContent = 'BEbEOS · ' + text;
-}
+<footer>
+  © 2026 Mater Terminal ·
+  <a href="https://github.com/vava53344-lgtm/Mater-Terminal">GitHub repository</a>
+</footer>
 
-// ===================================
-// DESKTOP TEXTURE
-// ===================================
-
-const board = document.createElement('canvas');
-board.width = 1600;
-board.height = 900;
-
-const ctx = board.getContext('2d');
-
-function drawDesktop() {
-  const gradient = ctx.createLinearGradient(0, 0, 1600, 900);
-  gradient.addColorStop(0, '#142b50');
-  gradient.addColorStop(1, '#090e20');
-
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 1600, 900);
-
-  ctx.strokeStyle = '#58dfff';
-  ctx.lineWidth = 5;
-  ctx.strokeRect(12, 12, 1576, 876);
-
-  ctx.fillStyle = '#76eaff';
-  ctx.font = 'bold 105px Arial';
-  ctx.fillText('BEbEOS', 80, 145);
-
-  ctx.fillStyle = '#d8eaff';
-  ctx.font = '36px Arial';
-  ctx.fillText('SPATIAL OPERATING SYSTEM', 85, 210);
-
-  const apps = [
-    ['FILES', 'Проводник', 'Файлы и папки'],
-    ['WEB', 'Браузер', 'Интернет'],
-    ['SETTINGS', 'Настройки', 'Система'],
-    ['GAMES', 'Игры', 'VR-пространства']
-  ];
-
-  apps.forEach((app, i) => {
-    const x = 90 + (i % 2) * 740;
-    const y = 290 + Math.floor(i / 2) * 230;
-
-    ctx.fillStyle = '#203d65';
-    ctx.fillRect(x, y, 660, 180);
-
-    ctx.strokeStyle = '#64cfff';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(x, y, 660, 180);
-
-    ctx.fillStyle = 'white';
-    ctx.font = 'bold 48px Arial';
-    ctx.fillText(app[1], x + 35, y + 75);
-
-    ctx.fillStyle = '#a8c8e9';
-    ctx.font = '30px Arial';
-    ctx.fillText(app[2], x + 40, y + 130);
-  });
-
-  ctx.fillStyle = '#8fb7df';
-  ctx.font = '26px Arial';
-  ctx.fillText('BEbEOS | QUEST SPATIAL DESKTOP', 85, 835);
-}
-
-drawDesktop();
-
-const texture = new THREE.CanvasTexture(board);
-texture.colorSpace = THREE.SRGBColorSpace;
-
-// ===================================
-// DESKTOP PANEL
-// ===================================
-
-const panelMaterial = new THREE.MeshBasicMaterial({
-  map: texture,
-  side: THREE.DoubleSide
-});
-
-const panel = new THREE.Mesh(
-  new THREE.PlaneGeometry(2.0, 1.125),
-  panelMaterial
-);
-
-panel.position.set(0, 0, -1.8);
-scene.add(panel);
-
-// ===================================
-// APP WINDOWS
-// ===================================
-
-const windows = [];
-
-function createWindow(name, color, x, y) {
-  const group = new THREE.Group();
-
-  const background = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.75, 0.5),
-    new THREE.MeshBasicMaterial({
-      color,
-      side: THREE.DoubleSide
-    })
-  );
-
-  group.add(background);
-
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 300;
-
-  const c = canvas.getContext('2d');
-  c.fillStyle = '#132746';
-  c.fillRect(0, 0, 512, 300);
-
-  c.fillStyle = '#76eaff';
-  c.font = 'bold 36px Arial';
-  c.fillText(name, 25, 65);
-
-  c.fillStyle = 'white';
-  c.font = '24px Arial';
-  c.fillText('BEbEOS application', 25, 130);
-  c.fillText('Window is running', 25, 175);
-
-  const windowTexture = new THREE.CanvasTexture(canvas);
-
-  const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.72, 0.42),
-    new THREE.MeshBasicMaterial({
-      map: windowTexture,
-      side: THREE.DoubleSide
-    })
-  );
-
-  screen.position.z = 0.005;
-  group.add(screen);
-
-  group.position.set(x, y, -1.6);
-  group.visible = false;
-
-  group.userData.name = name;
-
-  scene.add(group);
-  windows.push(group);
-
-  return group;
-}
-
-createWindow('Проводник', 0x245b91, 0, 0);
-createWindow('Браузер', 0x31528a, 0, 0);
-createWindow('Настройки', 0x493c83, 0, 0);
-createWindow('Игры', 0x285f68, 0, 0);
-
-// ===================================
-// CONTROLLERS
-// ===================================
-
-const controllers = [];
-const rays = [];
-
-for (let i = 0; i < 2; i++) {
-  const controller = renderer.xr.getController(i);
-  scene.add(controller);
-
-  const geometry = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(0, 0, 0),
-    new THREE.Vector3(0, 0, -5)
-  ]);
-
-  const ray = new THREE.Line(
-    geometry,
-    new THREE.LineBasicMaterial({
-      color: 0x55ddff,
-      transparent: true,
-      opacity: 0.8
-    })
-  );
-
-  controller.add(ray);
-
-  controllers.push(controller);
-  rays.push(ray);
-
-  controller.addEventListener('selectstart', () => {
-    selectObject(controller);
-  });
-
-  controller.addEventListener('selectend', () => {
-    dragging = null;
+<script>
+function copyCommands() {
+  const text = document.getElementById("commands").innerText;
+  const button = document.querySelector(".copy");
+  navigator.clipboard.writeText(text).then(() => {
+    button.textContent = "Copied!";
+    setTimeout(() => button.textContent = "Copy commands", 1800);
+  }).catch(() => {
+    button.textContent = "Copy failed";
   });
 }
-
-// ===================================
-// RAYCASTING
-// ===================================
-
-const raycaster = new THREE.Raycaster();
-
-let dragging = null;
-let dragDistance = 1.8;
-
-function getHits(controller) {
-  controller.updateMatrixWorld(true);
-
-  const origin = new THREE.Vector3();
-  const direction = new THREE.Vector3(0, 0, -1);
-
-  controller.getWorldPosition(origin);
-  direction.applyQuaternion(controller.getWorldQuaternion(
-    new THREE.Quaternion()
-  ));
-
-  raycaster.set(origin, direction);
-
-  const targets = [panel, ...windows];
-
-  return raycaster.intersectObjects(targets, true);
-}
-
-function selectObject(controller) {
-  const hits = getHits(controller);
-
-  if (!hits.length) {
-    message('Ничего не выбрано');
-    return;
-  }
-
-  let object = hits[0].object;
-
-  while (object.parent && !object.userData.name &&
-         object !== panel) {
-    object = object.parent;
-  }
-
-  if (object === panel) {
-    message('Рабочий стол выбран');
-    dragging = panel;
-    dragDistance = hits[0].distance;
-    return;
-  }
-
-  if (object.userData.name) {
-    const selected = object;
-
-    windows.forEach(w => w.visible = false);
-    selected.visible = true;
-
-    message('Открыто: ' + selected.userData.name);
-
-    dragging = selected;
-    dragDistance = hits[0].distance;
-  }
-}
-
-// ===================================
-// CONTROLLER DRAGGING
-// ===================================
-
-function updateDragging() {
-  if (!dragging) return;
-
-  const controller = controllers.find(c => {
-    return c.userData.dragging;
-  });
-
-  if (!controller) return;
-
-  const direction = new THREE.Vector3(0, 0, -1)
-    .applyQuaternion(controller.getWorldQuaternion(
-      new THREE.Quaternion()
-    ));
-
-  const origin = controller.getWorldPosition(
-    new THREE.Vector3()
-  );
-
-  const destination = origin.add(
-    direction.multiplyScalar(dragDistance)
-  );
-
-  dragging.position.copy(destination);
-}
-
-controllers.forEach(controller => {
-  controller.addEventListener('selectstart', () => {
-    controller.userData.dragging = true;
-  });
-
-  controller.addEventListener('selectend', () => {
-    controller.userData.dragging = false;
-  });
-});
-
-// ===================================
-// XR MODE
-// ===================================
-
-document.getElementById('ar').onclick = async () => {
-  try {
-    if (!navigator.xr) {
-      throw new Error('WebXR недоступен');
-    }
-
-    const supported = await navigator.xr.isSessionSupported(
-      'immersive-ar'
-    );
-
-    if (!supported) {
-      throw new Error('immersive-ar не поддерживается');
-    }
-
-    const session = await navigator.xr.requestSession(
-      'immersive-ar',
-      {
-        requiredFeatures: ['local'],
-        optionalFeatures: ['hand-tracking']
-      }
-    );
-
-    await renderer.xr.setSession(session);
-
-    message('Mixed Reality запущен');
-
-    session.addEventListener('end', () => {
-      message('XR завершён');
-    });
-
-  } catch (error) {
-    message('Ошибка: ' + error.message);
-  }
-};
-
-// ===================================
-// PC PREVIEW
-// ===================================
-
-document.getElementById('preview').onclick = () => {
-  renderer.xr.enabled = false;
-  camera.position.set(0, 0, 3.5);
-  camera.lookAt(0, 0, 0);
-  message('PC Preview');
-};
-
-// ===================================
-// RENDER LOOP
-// ===================================
-
-renderer.setAnimationLoop(() => {
-  if (renderer.xr.isPresenting) {
-    updateDragging();
-  }
-
-  renderer.render(scene, camera);
-});
-
-// ===================================
-// RESIZE
-// ===================================
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(
-    window.innerWidth,
-    window.innerHeight
-  );
-});
-
-message('System ready');
 </script>
 </body>
 </html>
