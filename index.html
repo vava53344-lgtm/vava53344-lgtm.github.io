@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mater Terminal</title>
 <meta name="description" content="Mater Terminal — a modern and minimal terminal emulator for Linux.">
+
 <style>
 :root {
   color-scheme: dark;
@@ -17,13 +18,16 @@
   --muted: #9da3ad;
   --accent: #b7d5c2;
 }
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: Inter, "Segoe UI", sans-serif;
 }
+
 header {
   height: 72px;
   display: flex;
@@ -32,11 +36,31 @@ header {
   padding: 0 8%;
   border-bottom: 1px solid var(--border);
 }
-.logo { font-size: 19px; font-weight: 650; letter-spacing: -.5px; }
-nav { display: flex; gap: 25px; }
-a { color: var(--muted); text-decoration: none; }
+
+.logo {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -.5px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
 a:hover { color: var(--text); }
-main { max-width: 940px; margin: auto; padding: 90px 24px; }
+
+main {
+  max-width: 940px;
+  margin: auto;
+  padding: 90px 24px;
+}
+
 .tag {
   display: inline-block;
   padding: 7px 12px;
@@ -45,9 +69,27 @@ main { max-width: 940px; margin: auto; padding: 90px 24px; }
   color: var(--accent);
   font-size: 12px;
 }
-h1 { font-size: clamp(42px, 8vw, 76px); letter-spacing: -4px; margin: 25px 0 15px; }
-.subtitle { color: var(--muted); font-size: 18px; line-height: 1.7; max-width: 580px; }
-.actions { display: flex; gap: 12px; margin: 30px 0 65px; flex-wrap: wrap; }
+
+h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  letter-spacing: -4px;
+  margin: 25px 0 15px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 580px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin: 30px 0 65px;
+  flex-wrap: wrap;
+}
+
 .btn {
   padding: 13px 19px;
   border-radius: 9px;
@@ -55,14 +97,25 @@ h1 { font-size: clamp(42px, 8vw, 76px); letter-spacing: -4px; margin: 25px 0 15p
   color: #142019;
   font-weight: 650;
 }
+
 .btn.secondary {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
 }
+
 section { margin-top: 55px; }
-h2 { font-size: 25px; letter-spacing: -.7px; }
-.description { color: var(--muted); line-height: 1.7; }
+
+h2 {
+  font-size: 25px;
+  letter-spacing: -.7px;
+}
+
+.description {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -70,12 +123,14 @@ h2 { font-size: 25px; letter-spacing: -.7px; }
   padding: 23px;
   margin-top: 20px;
 }
+
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
 }
+
 .badge {
   font-size: 12px;
   color: var(--accent);
@@ -83,6 +138,7 @@ h2 { font-size: 25px; letter-spacing: -.7px; }
   border-radius: 20px;
   padding: 5px 9px;
 }
+
 pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -95,6 +151,7 @@ pre {
   line-height: 1.8;
   overflow-x: auto;
 }
+
 .copy {
   background: var(--surface2);
   color: var(--text);
@@ -103,21 +160,46 @@ pre {
   border-radius: 7px;
   cursor: pointer;
 }
+
 .copy:hover { border-color: var(--accent); }
+
+/* Regional availability notice */
+.notice {
+  background: #252319;
+  border: 1px solid #66572c;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-top: 25px;
+  color: #f0dfad;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #f5d477;
+}
+
 footer {
   border-top: 1px solid var(--border);
   padding: 30px 8%;
   color: var(--muted);
   font-size: 13px;
 }
+
 @media(max-width:600px) {
   header { padding: 0 20px; }
-  nav { gap: 12px; font-size: 13px; }
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
   main { padding-top: 60px; }
   h1 { letter-spacing: -2px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -130,9 +212,11 @@ footer {
 </header>
 
 <main>
+
   <span class="tag">LINUX · STABLE RELEASE</span>
 
   <h1>Mater Terminal.</h1>
+
   <p class="subtitle">
     A modern and minimal terminal emulator.
     Simple interface, comfortable workflow and a clean experience.
@@ -146,8 +230,17 @@ footer {
     </a>
   </div>
 
+  <div class="notice">
+    <strong>⚠ Regional availability notice</strong>
+    Access to the Mater Terminal APT repository
+    may be restricted on some networks in Russia.
+    A VPN may be required to download and install
+    Mater Terminal.
+  </div>
+
   <section id="install">
     <h2>Installation</h2>
+
     <p class="description">
       Install using the official Mater Terminal APT repository.
       Supports Debian-based distributions with amd64 architecture.
@@ -158,7 +251,9 @@ footer {
         <strong>Ubuntu / Linux Mint / Debian</strong>
         <span class="badge">APT</span>
       </div>
+
       <p class="description">Run these commands in your terminal:</p>
+
       <pre id="commands">sudo install -d -m 755 /etc/apt/keyrings
 
 curl -fsSL https://reprox.dev/vava53344-lgtm/Mater-Terminal/public.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/mater-terminal-reprox.gpg
@@ -169,21 +264,27 @@ echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/mater-terminal-reprox.gpg] htt
 
 sudo apt update
 sudo apt install mater-terminal</pre>
-      <button class="copy" onclick="copyCommands()">Copy commands</button>
+
+      <button class="copy" onclick="copyCommands()">
+        Copy commands
+      </button>
     </div>
   </section>
 
   <section id="about">
     <h2>About Mater Terminal</h2>
+
     <p class="description">
       Mater Terminal is a lightweight terminal emulator
       designed for Linux desktops.
     </p>
+
     <div class="card">
       <div class="card-header">
         <strong>Mater Terminal 1.1</strong>
         <span class="badge">Stable</span>
       </div>
+
       <p class="description">
         Platform: Linux<br>
         Architecture: amd64<br>
@@ -192,24 +293,32 @@ sudo apt install mater-terminal</pre>
       </p>
     </div>
   </section>
+
 </main>
 
 <footer>
   © 2026 Mater Terminal ·
-  <a href="https://github.com/vava53344-lgtm/Mater-Terminal">GitHub repository</a>
+  <a href="https://github.com/vava53344-lgtm/Mater-Terminal">
+    GitHub repository
+  </a>
 </footer>
 
 <script>
 function copyCommands() {
   const text = document.getElementById("commands").innerText;
   const button = document.querySelector(".copy");
+
   navigator.clipboard.writeText(text).then(() => {
     button.textContent = "Copied!";
-    setTimeout(() => button.textContent = "Copy commands", 1800);
+    setTimeout(() => {
+      button.textContent = "Copy commands";
+    }, 1800);
   }).catch(() => {
     button.textContent = "Copy failed";
   });
 }
 </script>
+
 </body>
 </html>
+```
